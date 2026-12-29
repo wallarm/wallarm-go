@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased]
+
+### Upgrade Steps
+
+* [ACTION REQUIRED] The module requires Go 1.26 or later.
+
+### Other Changes
+
+* **Toolchain** - `go.mod` declares Go 1.26 and testify v1.12.1; CI tests on Go 1.26, runs `golangci-lint` v1.64.8 and uploads coverage with `codecov-action` v7; `make vet` vets every package; the deprecated `io/ioutil` is replaced by `io`.
+* **README** - the Getting Started example compiles (`user.Body.Clientid`), and the capabilities list adds overlimit resource settings and rule settings.
+
 ## [v0.14.0] - 2026-09-23
 
 ### New Features

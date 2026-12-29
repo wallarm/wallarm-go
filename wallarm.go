@@ -8,7 +8,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
-	"io/ioutil"
 	"log"
 	"math"
 	"net/http"
@@ -173,7 +172,7 @@ func (api *api) makeRequestContext(ctx context.Context, method, uri, reqType str
 		if resp.StatusCode == http.StatusLocked ||
 			resp.StatusCode == http.StatusTooManyRequests ||
 			resp.StatusCode >= 500 {
-			respBody, err = ioutil.ReadAll(resp.Body)
+			respBody, err = io.ReadAll(resp.Body)
 			resp.Body.Close()
 			if err != nil {
 				respErr = errors.Wrap(err, "could not read response body")
@@ -181,7 +180,7 @@ func (api *api) makeRequestContext(ctx context.Context, method, uri, reqType str
 			continue
 		}
 
-		respBody, err = ioutil.ReadAll(resp.Body)
+		respBody, err = io.ReadAll(resp.Body)
 		defer resp.Body.Close()
 		if err != nil {
 			return nil, errors.Wrap(err, "could not read response body")
@@ -242,7 +241,7 @@ func (api *api) request(ctx context.Context, method, uri, reqType string, reqBod
 		req.Header.Set(k, v)
 	}
 	if query != nil {
-		q, err := ioutil.ReadAll(query)
+		q, err := io.ReadAll(query)
 		if err != nil {
 			return nil, err
 		}

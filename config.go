@@ -31,7 +31,6 @@ type (
 	API interface {
 		Action
 		Application
-		Attack
 		AttackVectors
 		IPList
 		Allowlist
@@ -49,7 +48,6 @@ type (
 		APIDiscovery
 		CredentialStuffingConfigs
 		SecurityIssues
-		Hits
 		ActivityLog
 		APIAbuse
 	}

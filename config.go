@@ -51,6 +51,7 @@ type (
 		SecurityIssues
 		Hits
 		ActivityLog
+		APIAbuse
 	}
 
 	api struct {

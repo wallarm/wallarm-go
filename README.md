@@ -9,7 +9,8 @@ A Go client library for the [Wallarm API](https://docs.wallarm.com/api/overview/
 ## Capabilities
 
 * Rules — create, read, update, delete rules (hints) with paginated bulk fetch
-* IP lists — manage allowlist, denylist, and graylist entries (subnets, countries, datacenters, proxy types)
+* IP lists - manage allowlist, denylist, graylist and API Abuse Prevention exception entries (subnets, countries, datacenters, proxy types)
+* API Abuse Prevention profiles - profile CRUD (`APIAbuseProfileCreate`, `APIAbuseProfileRead`, `APIAbuseProfileUpdate`, `APIAbuseProfileDelete`): per-bot-type sensitivity, reaction and block time for the applications assigned to a profile
 * Integrations — email, Slack, Splunk, PagerDuty, OpsGenie, Datadog, and more
 * Triggers — threshold-based alerting and reaction rules
 * Applications — create and manage application pools

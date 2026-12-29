@@ -60,6 +60,9 @@ const (
 	DenylistType  IPListType = "block"
 	AllowlistType IPListType = "allow"
 	GraylistType  IPListType = "gray"
+	// APIAbuseExceptionsType is the API Abuse Prevention exception list: the
+	// sources that bot checks skip.
+	APIAbuseExceptionsType IPListType = "api_abuse_exceptions"
 )
 
 func (api *api) IPListRead(listType IPListType, clientID, limit int) ([]IPRule, error) {

@@ -18,8 +18,6 @@ A Go client library for the [Wallarm API](https://docs.wallarm.com/api/overview/
 * Tenants — multi-tenant account management
 * Users — user CRUD and role management
 * Actions — rule scope management (action conditions)
-* Hits — fetch detected hits for false positive analysis
-* Attacks — fetch detected attacks, hit details, and raw hit payloads
 * Attack vectors — fetch a request's attack vectors with their action conditions (`AttackVectorsByRequest`)
 * Activity log — audit-log access with object-type filtering
 * Security issues — detected vulnerabilities and attack-surface issues grouped by type and severity

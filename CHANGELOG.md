@@ -5,6 +5,11 @@
 ### Upgrade Steps
 
 * [ACTION REQUIRED] The module requires Go 1.26 or later.
+* [ACTION REQUIRED] Code that calls the removed `Attack` or `Hits` methods moves to `AttackVectorsByRequest`.
+
+### Breaking Changes
+
+* **`Attack` and `Hits` interfaces removed** - `AttackRead`, `AttackCount`, `AttackIP`, `HitDetails`, `HitRaw` and `HitRead`, with their request and response types, are gone from `API`: the routes they called (`/v1/objects/attack`, `/v1/objects/hit`) are shut down. `AttackVectorsByRequest` reads a request's attack vectors.
 
 ### New Features
 

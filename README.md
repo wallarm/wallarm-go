@@ -26,6 +26,8 @@ A Go client library for the [Wallarm API](https://docs.wallarm.com/api/overview/
 * API Discovery — per-tenant singleton configuration (`APIDiscoveryConfigRead`, `APIDiscoveryConfigUpdate`): enabled flag, protocols, content-type filter, endpoint-stability thresholds, parameter-type and PII detection thresholds, disabled-apps list
 * Credential stuffing — credential stuffing detection configs
 * Global mode — filtration mode (monitoring/blocking) management
+* Overlimit resource settings - time limit and mode for requests that exceed it (`OverlimitResSettingsRead`, `OverlimitResSettingsUpdate`)
+* Rule settings - per-tenant ruleset compilation and risk-score settings (`RulesSettingsRead`, `RulesSettingsUpdate`)
 
 ## Features
 
@@ -88,13 +90,13 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	log.Printf("Authenticated as client %d", user.Body.ClientID)
+	log.Printf("Authenticated as client %d", user.Body.Clientid)
 
 	// Read all rules for a client
 	resp, err := api.HintRead(&wallarm.HintRead{
 		Limit:   500,
 		OrderBy: "updated_at",
-		Filter:  &wallarm.HintFilter{Clientid: []int{user.Body.ClientID}},
+		Filter:  &wallarm.HintFilter{Clientid: []int{user.Body.Clientid}},
 	})
 	if err != nil {
 		log.Fatal(err)

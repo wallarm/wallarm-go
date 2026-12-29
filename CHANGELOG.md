@@ -6,6 +6,11 @@
 
 * [ACTION REQUIRED] The module requires Go 1.26 or later.
 
+### New Features
+
+* **API Abuse Prevention profiles** - `APIAbuseProfileCreate`, `APIAbuseProfileRead`, `APIAbuseProfileUpdate` (full replace) and `APIAbuseProfileDelete`. `APIAbuseProfileRead` returns `ErrAPIAbuseProfileNotFound` for a missing or deleted profile; assigning an application already in another profile returns an `*APIError` with status 409.
+* **API Abuse Prevention exception list** - `APIAbuseExceptionsType` (`api_abuse_exceptions`) is a fourth `IPListType` for the `IPList` methods.
+
 ### Other Changes
 
 * **Toolchain** - `go.mod` declares Go 1.26 and testify v1.12.1; CI tests on Go 1.26 with macOS 15 (GitHub no longer runs macOS 14), runs `golangci-lint` v1.64.8 and uploads coverage with `codecov-action` v7; `make vet` vets every package; the deprecated `io/ioutil` is replaced by `io`.

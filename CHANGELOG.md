@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [v0.15.0] - 2026-12-29
 
 ### Upgrade Steps
 
